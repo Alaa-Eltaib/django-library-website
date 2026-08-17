@@ -1,0 +1,5 @@
+Django>=5.0,<6.2
+Pillow>=10.0
+
+# Optional, only needed if you switch DATABASES to PostgreSQL in settings.py
+# psycopg2-binary>=2.9

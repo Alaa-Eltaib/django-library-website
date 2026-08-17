@@ -1,0 +1,124 @@
+:root {
+    --wood: #5c3d2e;
+    --wood-dark: #3f291f;
+    --parchment: #f7f1e6;
+    --accent: #b5834e;
+    --text-dark: #2b2118;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--parchment);
+    color: var(--text-dark);
+}
+
+h1, h2, h3, h4, h5, .navbar-brand {
+    font-family: 'Merriweather', serif;
+}
+
+.navbar {
+    background-color: var(--wood-dark);
+}
+
+.navbar-brand {
+    font-weight: 700;
+    font-size: 1.4rem;
+}
+
+.hero {
+    background: linear-gradient(135deg, var(--wood) 0%, var(--wood-dark) 100%);
+    color: #fff;
+}
+
+.hero .btn-primary {
+    background-color: var(--accent);
+    border-color: var(--accent);
+}
+
+.section-title {
+    font-weight: 700;
+    border-left: 5px solid var(--accent);
+    padding-left: 12px;
+}
+
+.link-accent {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.book-card {
+    border: none;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.book-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.book-card .card-img-top {
+    height: 260px;
+    object-fit: cover;
+}
+
+.placeholder-cover {
+    height: 260px;
+    background-color: #e6ddcc;
+    color: #9c8b6d;
+    font-size: 0.9rem;
+}
+
+.placeholder-cover-lg {
+    height: 420px;
+    background-color: #e6ddcc;
+    color: #9c8b6d;
+}
+
+.category-badge {
+    background-color: var(--accent);
+    color: #fff;
+    width: fit-content;
+}
+
+.categories-section {
+    background-color: #efe6d3;
+}
+
+.category-pill {
+    display: block;
+    background-color: #fff;
+    border: 1px solid var(--accent);
+    color: var(--wood-dark);
+    text-align: center;
+    padding: 14px 10px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background-color 0.2s ease;
+}
+
+.category-pill:hover {
+    background-color: var(--accent);
+    color: #fff;
+}
+
+.text-accent {
+    color: var(--accent);
+}
+
+.book-meta li {
+    margin-bottom: 6px;
+}
+
+.footer {
+    background-color: var(--wood-dark);
+    color: #d9cdb8;
+}
+
+.footer h5, .footer h6 {
+    color: #fff;
+}

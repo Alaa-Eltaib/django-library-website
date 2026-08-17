@@ -1,0 +1,77 @@
+{% extends 'catalog/base.html' %}
+
+{% block title %}{{ book.title }} - {{ SITE_NAME }}{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{% url 'catalog:home' %}">Home</a></li>
+            <li class="breadcrumb-item"><a href="{% url 'catalog:book_list' %}">Books</a></li>
+            <li class="breadcrumb-item active">{{ book.title }}</li>
+        </ol>
+    </nav>
+
+    <div class="row g-5">
+        <div class="col-md-5">
+            {% if book.cover_image %}
+            <img src="{{ book.cover_image.url }}" class="img-fluid rounded shadow-sm" alt="{{ book.title }}">
+            {% else %}
+            <div class="placeholder-cover placeholder-cover-lg d-flex align-items-center justify-content-center rounded">
+                <span>No Cover Available</span>
+            </div>
+            {% endif %}
+        </div>
+        <div class="col-md-7">
+            {% if book.category %}<span class="badge category-badge mb-2">{{ book.category.name }}</span>{% endif %}
+            <h1 class="mb-1">{{ book.title }}</h1>
+            <p class="text-muted fs-5">by {{ book.author }}</p>
+
+            {% if book.price %}<p class="fs-4 fw-bold text-accent">${{ book.price }}</p>{% endif %}
+
+            <ul class="list-unstyled book-meta mb-4">
+                {% if book.published_year %}<li><strong>Published:</strong> {{ book.published_year }}</li>{% endif %}
+                <li><strong>Availability:</strong>
+                    {% if book.in_stock %}
+                        <span class="text-success">{{ book.copies_available }} copy(ies) available</span>
+                    {% else %}
+                        <span class="text-danger">Currently unavailable</span>
+                    {% endif %}
+                </li>
+                <li><strong>Added:</strong> {{ book.created_at|date:"F j, Y" }}</li>
+            </ul>
+
+            <h5>Description</h5>
+            <p>{{ book.description|default:"No description provided yet." }}</p>
+
+            <a href="{% url 'catalog:book_list' %}" class="btn btn-outline-secondary mt-3">&larr; Back to Books</a>
+        </div>
+    </div>
+
+    {% if related_books %}
+    <div class="mt-5">
+        <h3 class="section-title mb-4">You Might Also Like</h3>
+        <div class="row g-4">
+            {% for rb in related_books %}
+            <div class="col-sm-6 col-lg-3">
+                <div class="card book-card h-100">
+                    {% if rb.cover_image %}
+                    <img src="{{ rb.cover_image.url }}" class="card-img-top" alt="{{ rb.title }}">
+                    {% else %}
+                    <div class="card-img-top placeholder-cover d-flex align-items-center justify-content-center">
+                        <span>No Cover</span>
+                    </div>
+                    {% endif %}
+                    <div class="card-body d-flex flex-column">
+                        <h6 class="card-title">{{ rb.title }}</h6>
+                        <p class="text-muted small mb-2">{{ rb.author }}</p>
+                        <a href="{% url 'catalog:book_detail' rb.pk %}" class="btn btn-sm btn-outline-primary mt-auto">Details</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
